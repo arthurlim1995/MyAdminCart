@@ -1,8 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
 ## Getting Started
 
-First, run the development server:
+## 📦 Project Overview
+
+This is a **Next.js product dashboard application** built using:
+
+- Next.js
+- TypeScript
+- Redux
+- Redux Saga
+- Material UI
+- Jest + React Testing Library
+
+1. Before running the project, install all packages:
+
+yarn install
+
+# or
+
+npm install
+
+# or
+
+pnpm install
+
+2. This project requires Node.js v20+.
+
+If you don’t have Node installed:
+
+### Install NVM (MacOS)
+
+```bash
+brew install nvm
+```
+
+Then install Node 20:
+
+```bash
+nvm install 20
+nvm use 20
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
@@ -16,21 +54,97 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Unit Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run:
 
-## Learn More
+```bash
+yarn test
+```
 
-To learn more about Next.js, take a look at the following resources:
+to execute all unit tests in the project to make sure the application is working correctly and no existing features are broken after code changes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+if want to check for coverage:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+yarn test:coverage
+```
 
-## Deploy on Vercel
+if want test specific file:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+yarn test xxx.test.tsx
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. Tech Stack Chosen
+
+# Next.js
+
+Provide server side rendering & better SEO optimization
+
+# Typescript
+
+Imporove code readability
+
+# Redux & Redux Saga
+
+Global State Manager & Redux Saga used for manage side effect such as API calling
+Uses selectors and memoization to prevent unnecessary re-renders
+
+# Material UI
+
+fast UI Development & Consistent design system
+
+6. Public Api Usage & where did i use
+
+This project uses FakeStoreAPI specifically only: https://fakestoreapi.com/carts
+It is used to:
+Display mock product data & Simulate user-product relationships.
+**The Data is only for frontend display & simulation**
+
+7. Folder Structure
+
+src/
+├ tests/
+├ app/
+├ screen/
+├ interface/
+├ mock/
+├ constant/
+├ components/
+├ sagas/
+├ slice/
+├ services/
+├ hooks/
+├ validator/
+
+# app/
+
+mainly use for next.js routing configuration
+
+# tests/
+
+use for unit testing
+
+# screen/
+
+screen folder consist of each of the screen in the project
+Instead of having huge pages inside app/, split them into feature screens.
+
+screen/
+├ login/
+├ product/
+├ order/
+├ dashboard/
+
+# components/
+
+contains shared/reuseable UI components used across multiple screens.
+
+# slice/(reducers)
+
+folder manages global state & handle state updates.
+
+# sagas/
+
+responsible for API calls & another purpose is improves maintainability so the UI components stay clean.

@@ -9,6 +9,9 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+.env.local
+.env.production
+.DS_Store
 
 # testing
 /coverage
